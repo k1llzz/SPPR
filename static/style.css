@@ -1,0 +1,91 @@
+:root {
+  --ink: #222f51;
+  --paper: #f5f4ed;
+  --line: #d6d8d8;
+  --orange: #b63a13;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.45 Arial, sans-serif;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3 { margin: 0 }
+header, .brand, nav, #account, .line, .actions, .field, .summary, .budget {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+header, .line, .budget { justify-content: space-between }
+header { padding: 18px 5%; border-bottom: 1px solid var(--ink) }
+.brand { font-size: 25px; letter-spacing: -1px; font-weight: bold }
+.brand svg { color: var(--orange) }
+#account { font-size: 14px }
+button, input, select { font: inherit; color: inherit; border-radius: 5px }
+button {
+  background: transparent; padding: 9px 14px; cursor: pointer; font-weight: 600;
+  border: 1px solid var(--line); transition: background .15s;
+}
+button:hover { background: #e6e8ed }
+button:disabled { opacity: .6; cursor: wait }
+nav button { border: none }
+.current, .current:hover { background: var(--ink); color: white }
+.primary { background: var(--orange); color: white; border: 0; padding: 13px 20px }
+.primary:hover { background: #923011 }
+main { width: min(1240px, 91%); margin: 48px auto }
+small { font: bold 12px/1.6 monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--orange) }
+h1 { font-size: clamp(36px, 4vw, 58px); letter-spacing: -.05em; line-height: 1.15 }
+sup { font: 18px monospace; letter-spacing: normal }
+h2 { font-size: 26px; letter-spacing: -.03em; overflow-wrap: anywhere }
+h3 { margin: 26px 0 12px }
+p { color: #53607a; font-size: 15px }
+main > .line { margin: 8px 0 30px }
+.workspace { display: grid; grid-template-columns: 25% minmax(0, 1fr); gap: 26px }
+aside button {
+  display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line);
+  padding: 20px; font-weight: 400; border-radius: 0; overflow-wrap: anywhere;
+}
+strong { display: block; font-size: 21px; margin: 5px 0 }
+.chosen, .chosen:hover { background: var(--ink); color: white; border-left: 5px solid #ff9765 }
+.chosen small, .poster small { color: #ffad86 }
+article { padding: clamp(16px, 3vw, 36px); border: 1px solid var(--line); background: white }
+.actions { gap: 6px; flex-wrap: nowrap; font-size: 14px }
+.danger, em, .error { color: var(--orange); font-style: normal }
+.budget, .summary { margin: 22px 0; padding: 18px 22px; background: #eff1f6; font-size: 14px }
+.summary { gap: 10%; background: #e8f2ed; color: #185544 }
+.budget strong, .summary strong { font-size: 25px; margin: 0 }
+.scroll { overflow: auto; background: white; border-top: 2px solid var(--ink) }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; font-variant-numeric: tabular-nums }
+td, th { text-align: right; padding: 14px 12px; border-bottom: 1px solid var(--line) }
+td:first-child, th:first-child { text-align: left; white-space: normal; min-width: 135px; overflow-wrap: anywhere }
+th { font-size: 14px; color: #53607a; font-weight: 500; background: #fafaf7 }
+b { font: bold 15px monospace; background: #eff1f6; padding: 4px 8px }
+.welcome { display: grid; grid-template-columns: 1.2fr 1fr; max-width: 960px; margin: 7vh auto; background: white }
+.poster, #login { padding: clamp(24px, 4vw, 56px) }
+.poster {
+  background-color: var(--ink); color: white;
+  background-image: radial-gradient(#ffffff25 1px, transparent 1px); background-size: 20px 20px;
+}
+.poster h1 { margin: 22px 0 58px }
+.poster svg { width: 100% }
+form h2 { margin: 8px 0 20px }
+form > label { display: block; margin: 12px 0; font-size: 15px }
+input:not([type=checkbox]), select {
+  display: block; width: 100%; padding: 10px; background: white; border: 1px solid #afb5c2; margin-top: 5px;
+}
+#login button { width: 100%; margin-top: 12px }
+#login p { margin: 28px 0 0; line-height: 1.75 }
+dialog { width: min(520px, 94%); border: none; color: inherit; padding: 26px; max-height: 94dvh }
+dialog::backdrop { background: #10193399 }
+.field { display: grid; grid-template-columns: 1fr 100px auto; overflow-wrap: anywhere }
+.field select { width: 80px }
+.error { margin: 16px 0 }
+#notice { position: fixed; bottom: 20px; left: 5%; background: var(--ink); padding: 16px; color: white }
+@media (max-width: 850px) {
+  .workspace, .welcome { grid-template-columns: 1fr }
+  .poster svg { display: none }
+  .poster h1 { margin: 12px 0 0 }
+  nav { order: 3; gap: 0; width: 100%; overflow: auto; flex-wrap: nowrap }
+  nav button { padding: 9px }
+  nav:empty, #account:empty { display: none }
+  main { margin-top: 24px }
+  aside { display: flex; overflow: auto }
+  aside button { min-width: 210px; padding: 12px }
+  .field { grid-template-columns: 1fr 72px auto; gap: 5px }
+}

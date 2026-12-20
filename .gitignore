@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+.idea/
+.agents/
+.aws/
+.codex/
+.env
+.env.*
+sppr.db*
+
+/ЗАЩИТА.md
